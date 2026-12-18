@@ -1,6 +1,8 @@
-# Parcours DevOps / Cloud — Nimba Hub Academy
+# Parcours DevOps & Cloud — Nimba Hub Academy
 
-Ce dépôt regroupe l'ensemble de mes travaux pratiques, notes de cours, missions validées et réflexions tout au long du cursus **DevOps / Cloud** à la **Nimba Hub Academy** (Conakry, Guinée).
+Bienvenue sur mon dépôt d'apprentissage et de pratique **DevOps & Cloud** réalisé dans le cadre de ma formation à la **Nimba Hub Academy** (Conakry, Guinée).
+
+Ce dépôt centralise l'ensemble de mes travaux pratiques, scripts d'automatisation, livrets d'exploitation et notes techniques.
 
 ---
 
@@ -19,34 +21,41 @@ NimbaHubAcademy/
 └── Bloc-1-Administration-Linux/
     ├── arborescence-boutique.md
     ├── permissions-et-utilisateurs.md
-    └── processus-et-logs.md
+    ├── processus-et-logs.md
+    ├── livret-exploitation-nginx.md
+    ├── automatisation-bash-cron.md
+    ├── pipe-et-script-erreurs.md
+    ├── diagnostic-journalctl.md
+    └── administration-distante-ssh-scp.md
 ```
 
 ---
 
-## Récapitulatif des étapes validées
+## Progression détaillée
 
-### Phase 0 — Cadrage et positionnement
-* **Cartographie des rôles cibles (Leçon 1.1) :** Analyse comparative de 4 métiers clés sur le marché (*Ingénieur DevOps*, *Cloud Engineer*, *Platform Engineer* et *DevSecOps*) en fonction des compétences, outils, niveaux d'expérience et liens avec le programme.
-* **Note de cadrage personnelle :** Définition de mon cap de formation en tant que développeur Fullstack visant une spécialisation **Cloud Engineer (AWS / Azure)** avec une forte sensibilité **DevSecOps** pour déployer et sécuriser des applications fiables en Guinée.
-* **Présentation de cohorte :** Prise de contact officielle avec la promotion et les mentors sur le forum.
+### Phase 0 — Cadrage et Fondamentaux
+* **Cartographie des rôles DevOps :** Analyse comparative des offres du marché (*Ingénieur DevOps*, *Cloud Engineer*, *Platform Engineer*, *DevSecOps*) et mise en parallèle avec le cursus.
+* **Note de cadrage personnelle :** Définition de mon objectif cible (**Cloud Engineer** avec spécialisation **DevSecOps** autour d'AWS et Azure) dans la continuité de mon profil de développeur Fullstack.
 
-### Chapitre 1 — Culture DevOps et environnement Linux
-* **Mission pratique Killercoda :** Exécution des premières commandes d'inspection système (`uname -a`, `df -h`, `free -h`, `uptime`) et synthèse sur la culture DevOps, le « mur » entre Dev et Ops, et l'importance de la fiabilité informatique en Guinée.
+### Chapitre 1 — Découverte de la culture DevOps
+* **Mission Killercoda :** Prise en main d'un environnement Ubuntu en ligne, exécution de commandes de diagnostic système (`uname -a`, `df -h`, `free -h`, `uptime`) et synthèse des enjeux de fiabilité en Guinée.
 
-### Chapitre 2 — Maîtrise des commandes Linux et usage sûr de l'IA
-* **Mission « Commande IA vérifiée » :**
-  * **Prompt :** Création d'une archive compressée d'un dossier sous Ubuntu 22.04.
-  * **Commande analysée :** `tar -czvf sauvegarde.tar.gz projet/`
-  * **Vérification :** Décorticage option par option (`-c`, `-z`, `-v`, `-f`), validation sur *explainshell.com* et identification des risques d'écrasement de données en cas d'erreur de paramètre.
+### Chapitre 2 — Ligne de commande Linux et usage sûr de l'IA
+* **Mission Commande IA vérifiée :** Formulation d'un prompt contextualisé, décomposition argument par argument de la commande `tar -czvf`, confrontation avec `explainshell.com` et analyse des risques.
 
-### Bloc 1 — Système de fichiers, permissions et processus Linux
-* **Mission « Arborescence de la boutique » :**
-  * Création de la structure `~/boutique/{scripts,logs,config}`, déplacement du script `deploy.sh` dans `scripts/` et contrôle récursif via `ls -R ~/boutique`.
-* **Atelier pratique « Permissions et utilisateurs » :**
-  * Création de l'arborescence `~/projet/{src,logs,config}`, de l'utilisateur `testuser` et du groupe `devs`.
-  * Application du principe du moindre privilège sur `config/` (`chmod 750` soit `drwxr-x---` et `sudo chgrp devs`).
-  * Compréhension des risques liés à `chmod 777` en environnement de production.
-* **Mission « Garde ton serveur en vie » (Processus et logs) :**
-  * Lancement en arrière-plan (`sleep 600 &`), identification du PID (`ps aux | grep sleep`), arrêt propre (`kill <PID>`) et vérification.
-  * Consultation de l'état d'un service (`systemctl status cron -n 2 --no-pager`) et lecture de ses journaux (`journalctl -u cron -n 5 --no-pager`).
+### Bloc 1 — Administration Linux, Automatisation et Réseau
+* **Arborescence et fichiers (`mkdir -p`, `touch`, `mv`, `ls -R`) :** Structuration d'un environnement applicatif (`~/boutique`).
+* **Permissions et principe du moindre privilège (`chmod`, `chgrp`, `adduser`, `groupadd`) :** Sécurisation d'un répertoire de configuration (`750` attribué au groupe `devs`).
+* **Gestion des processus et services (`ps aux`, `kill`, `systemctl`, `journalctl`) :** Identification de PID, arrêt propre de processus (`SIGTERM`) et inspection de journaux système.
+* **Livret d'exploitation Nginx :** Installation, simulation d'incident (`stop`), diagnostic via `systemctl`/`journalctl`, rétablissement et contrôle HTTP (`curl -I localhost`).
+* **Automatisation Bash, Cron et Grep (`sauvegarde.sh`, `analyse_logs.sh`, `crontab`) :** Sauvegardes horodatées automatisées chaque nuit à 02h00 et extraction d'erreurs dans les logs.
+* **Pipelines Unix et redirections (`|`, `>`, `>>`, `wc -l`) :** Chaînage de commandes pour le comptage et la génération automatique de rapports d'incidents (`rapport_erreurs.sh`).
+* **Diagnostic système avec `journalctl` :** Analyse des événements récents (`-xe`), vérification du service SSH et filtrage des erreurs système du jour (`-p err --since today`).
+* **Administration à distance (`ping`, `curl`, `ss -tulpn`, `scp`, `ssh`) :** Contrôle de connectivité réseau, audit des ports TCP/UDP en écoute, transfert sécurisé de fichiers et prise de main à distance.
+
+---
+
+## Compétences techniques mises en pratique
+* **Systèmes & Shell :** Ubuntu Linux, Bash Scripting, Cron, gestion des utilisateurs et permissions.
+* **Réseau & Sécurité :** SSH, SCP, diagnostic réseau (`ss`, `ping`, `curl`), principe du moindre privilège.
+* **Outils & Versionnement :** Git, GitHub, Killercoda, Docker, Kubernetes, bases AWS & Azure.
