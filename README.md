@@ -26,7 +26,8 @@ NimbaHubAcademy/
     ├── automatisation-bash-cron.md
     ├── pipe-et-script-erreurs.md
     ├── diagnostic-journalctl.md
-    └── administration-distante-ssh-scp.md
+    ├── administration-distante-ssh-scp.md
+    └── acces-ssh-cle-rsync.md
 ```
 
 ---
@@ -52,10 +53,11 @@ NimbaHubAcademy/
 * **Pipelines Unix et redirections (`|`, `>`, `>>`, `wc -l`) :** Chaînage de commandes pour le comptage et la génération automatique de rapports d'incidents (`rapport_erreurs.sh`).
 * **Diagnostic système avec `journalctl` :** Analyse des événements récents (`-xe`), vérification du service SSH et filtrage des erreurs système du jour (`-p err --since today`).
 * **Administration à distance (`ping`, `curl`, `ss -tulpn`, `scp`, `ssh`) :** Contrôle de connectivité réseau, audit des ports TCP/UDP en écoute, transfert sécurisé de fichiers et prise de main à distance.
+* **Accès SSH par clé & synchronisation (`ssh-keygen`, `ssh-copy-id`, `~/.ssh/config`, `rsync`) :** Authentification sans mot de passe via clés Ed25519, configuration d'alias client SSH et déploiement différentiel avec `rsync`.
 
 ---
 
 ## Compétences techniques mises en pratique
 * **Systèmes & Shell :** Ubuntu Linux, Bash Scripting, Cron, gestion des utilisateurs et permissions.
-* **Réseau & Sécurité :** SSH, SCP, diagnostic réseau (`ss`, `ping`, `curl`), principe du moindre privilège.
+* **Réseau & Sécurité :** SSH (clés Ed25519, `~/.ssh/config`), SCP, Rsync, diagnostic réseau (`ss`, `ping`, `curl`), principe du moindre privilège.
 * **Outils & Versionnement :** Git, GitHub, Killercoda, Docker, Kubernetes, bases AWS & Azure.
