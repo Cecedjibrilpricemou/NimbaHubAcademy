@@ -1,10 +1,11 @@
-# Parcours DevOps / Cloud — Nimba Hub Academy
+# NimbaHubAcademy — Parcours Cloud Engineer / DevSecOps
 
-Ce dépôt documente ma progression pratique, mes livrables et mes exercices d'administration système, réseau, sécurité et automatisation réalisés dans le cadre de ma formation **DevOps / Cloud** à **Nimba Hub Academy** (Conakry, Guinée).
+Bienvenue sur mon dépôt de suivi de formation **DevOps & Cloud** (basé à Conakry, Guinée).  
+Ce portfolio rassemble mes travaux pratiques, scripts d'automatisation, livrets d'exploitation et notes techniques validés au fil des chapitres.
 
 ---
 
-## Structure du dépôt
+## Arborescence du dépôt
 
 ```text
 NimbaHubAcademy/
@@ -16,40 +17,48 @@ NimbaHubAcademy/
 │   └── mission-killercoda.md
 ├── Chapitre-2-Linux-et-IA/
 │   └── commande-ia-verifiee.md
-└── Bloc-1-Administration-Linux/
-    ├── arborescence-boutique.md
-    ├── permissions-et-utilisateurs.md
-    ├── processus-et-logs.md
-    ├── livret-exploitation-nginx.md
-    ├── automatisation-bash-cron.md
-    ├── pipe-et-script-erreurs.md
-    ├── diagnostic-journalctl.md
-    ├── administration-distante-ssh-scp.md
-    ├── acces-ssh-cle-rsync.md
-    └── secrets-archive-cron.md
+├── Bloc-1-Administration-Linux/
+│   ├── Cours_Complet_Linux_DevOps_Phase1.md
+│   ├── arborescence-boutique.md
+│   ├── permissions-et-utilisateurs.md
+│   ├── processus-et-logs.md
+│   ├── livret-exploitation-nginx.md
+│   ├── automatisation-bash-cron.md
+│   ├── pipe-et-script-erreurs.md
+│   ├── diagnostic-journalctl.md
+│   ├── administration-distante-ssh-scp.md
+│   ├── acces-ssh-cle-rsync.md
+│   ├── secrets-archive-cron.md
+│   ├── durcissement-serveur-restauration.md
+│   └── livret-exploitation-nimbajobs.md
+└── Bloc-2-Reseau/
+    ├── atelier-suivre-un-paquet.md
+    ├── exercice-dns-traceroute.md
+    └── atelier-tester-api-curl.md
 ```
 
 ---
 
-## Progression & Travaux réalisés
+## Progression détaillée par module
 
 ### Phase 0 — Cadrage et Fondamentaux
-* **Cartographie des rôles cibles :** Analyse comparative des offres réelles pour les métiers *Ingénieur DevOps*, *Cloud Engineer*, *Platform Engineer* et *DevSecOps*.
-* **Note de cadrage personnelle :** Définition de ma trajectoire vers le rôle de **Cloud Engineer (avec spécialisation DevSecOps)** dans la continuité de mon profil de développeur Fullstack.
+* **Cartographie des rôles DevOps :** Analyse des responsabilités (DevOps, SRE, Cloud Engineer, DevSecOps).
+* **Note de cadrage personnelle :** Objectifs de montée en compétences sur AWS, Azure et la sécurisation en production.
 
-### Chapitre 1 & 2 — Introduction DevOps, Terminal et Usage sûr de l'IA
-* **Exploration système (`Killercoda`) :** Commandes d'inspection système (`uname -a`, `df -h`, `free -h`, `uptime`).
-* **Vérification de commandes assistée par IA :** Décorticage complet de `tar -czvf` et validation sur `explainshell.com`.
+### Bloc 1 — Administration Système Linux & Sécurité (Validé)
+* **Système de fichiers & permissions :** Navigation, arborescences, lecture des droits (`ls -l`), notation octale (`chmod 750`, `chmod 600`), gestion des utilisateurs et groupes (`adduser`, `groupadd`, `chgrp`, `sudo`).
+* **Processus, services & journaux :** Supervision (`ps aux`, `top`, `htop`), gestion des signaux (`kill`, `kill -9`), contrôle des services (`systemctl`) et diagnostic (`journalctl -xe`, `journalctl -u`, `journalctl -p err`).
+* **Automatisation Bash & Cron :** Redirections (`>`, `>>`, `2>/dev/null`), tubes (`|`), filtrage (`grep`, `wc -l`, `awk`), scripts `.sh` exécutables et planification `crontab`.
+* **Administration distante & Hardening :** Connexion `ssh`, transfert `scp`, synchronisation `rsync -avz`, clés cryptographiques `ed25519` (`ssh-keygen`, `ssh-copy-id`), alias `~/.ssh/config`, pare-feu `ufw`, `fail2ban` et tests de restauration `tar`.
+* **Projet Final — Serveur de production Nimba Jobs :** Déploiement Nginx sécurisé, scripts de sauvegarde horodatée et contrôle de santé (`healthcheck`), simulation de panne HTTP `403` et rédaction du livret d'exploitation complet.
 
-### Bloc 1 — Administration Linux, Réseau, Sécurité et Automatisation
-* **Gestion des fichiers et permissions :** Création d'arborescences (`mkdir -p`, `mv`), gestion d'utilisateurs et de groupes (`adduser`, `groupadd`, `chgrp`), et application du principe du moindre privilège (`chmod 750`, `chmod 600`).
-* **Processus, Services et Logs :** Gestion des processus (`ps aux`, `kill`, `SIGTERM` vs `SIGKILL`), supervision de services `systemd` (`systemctl status/start/stop`), diagnostic d'incident sur **Nginx** (`curl -I localhost`) et analyse des journaux système (`journalctl -xe`, `-u`, `-p err`, `--since`).
-* **Automatisation Bash & Cron :** Écriture de scripts exécutables (`#!/bin/bash`, `chmod +x`), filtrage et enchaînement via pipes (`grep`, `wc -l`, `|`), redirections (`>`, `>>`, `2>&1`) et planification de sauvegardes horodatées avec `cron`.
-* **Administration distante & Sécurité :** Inspection réseau (`ping`, `hostname -I`, `sudo ss -tulpn`), transferts sécurisés (`scp`, `rsync -avz`), authentification sans mot de passe par clés **SSH Ed25519** (`ssh-keygen`, `ssh-copy-id`, `~/.ssh/config`) et protection de fichiers sensibles (`secrets.env` en `chmod 600`).
+### Bloc 2 — Réseau, DNS et Protocoles Web (En cours)
+* **Routage et latence :** Analyse des sauts réseau avec `traceroute` et mesure de latence / perte de paquets avec `ping` depuis Conakry.
+* **Résolution DNS :** Interrogation d'enregistrements `A` avec `dig` et traçage des routes IP.
+* **HTTP / HTTPS & APIs REST :** Inspection des méthodes (`GET`, `POST`), des en-têtes (`Content-Type`), des corps JSON et des codes de statut (`200 OK`, `201 Created`, `404 Not Found`) avec `curl -i`.
 
 ---
 
-## Compétences techniques mises en pratique
-* **Systèmes & Shell :** Linux (Ubuntu), Bash scripting, gestion des processus, permissions et variables d'environnement.
-* **Réseaux & Sécurité :** SSH (clés Ed25519, `~/.ssh/config`), SCP, Rsync, diagnostic des sockets TCP/UDP (`ss`), principe du moindre privilège.
-* **Serveurs & Automatisation :** Nginx, `systemd` / `journalctl`, archivage `tar`, planification `cron`, Git & GitHub.
+## Environnement technique utilisé
+* **Système d'exploitation :** Ubuntu Linux (VM locale `gourou@Gourou` & environnements Killercoda)
+* **Outils maîtrisés :** Bash, Git/GitHub, OpenSSH, Nginx, UFW, Fail2ban, Systemd, Cron, Tar, Rsync, Dig, Traceroute, Curl
